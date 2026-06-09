@@ -6,11 +6,12 @@ using Fusion.Sockets;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+
 public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 {
     [Header("Prefab y Spawns")]
     [SerializeField] private NetworkPrefabRef _carPrefab;
-    [SerializeField] private Transform[] _spawnPoints; // 2 puntos en el circuito
+    [SerializeField] private Transform[] _spawnPoints;
 
     private NetworkRunner _runner;
     private Dictionary<PlayerRef, NetworkObject> _carros = new();
@@ -19,33 +20,55 @@ public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     public async void CrearPartida()
     {
         _runner = CrearRunner();
-        await _runner.StartGame(new StartGameArgs
+
+        // ✅ El Host sí especifica la escena y el SceneManager
+        var sceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>();
+
+        var result = await _runner.StartGame(new StartGameArgs
         {
             GameMode = GameMode.Host,
             SessionName = "Carrera01",
             PlayerCount = 2,
             Scene = SceneRef.FromIndex(SceneManager.GetActiveScene().buildIndex),
-            SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>()
+            SceneManager = sceneManager
         });
+
+        if (result.Ok)
+            GameObject.Find("CameraUI")?.SetActive(false);
+        else
+            Debug.LogError($"Error al crear partida: {result.ShutdownReason}");
     }
 
     public async void UnirsePartida()
     {
         _runner = CrearRunner();
-        await _runner.StartGame(new StartGameArgs
+
+        // ✅ El Cliente NO especifica Scene ni SceneManager propio
+        //    La escena ya está cargada en ParrelSync, el host la gestiona
+        var result = await _runner.StartGame(new StartGameArgs
         {
             GameMode = GameMode.Client,
             SessionName = "Carrera01",
-            Scene = SceneRef.FromIndex(SceneManager.GetActiveScene().buildIndex),
-            SceneManager = gameObject.AddComponent<NetworkSceneManagerDefault>()
+            //DisableClientSessionCreation = true   // ← evita que el cliente cree sala nueva
         });
+
+        if (result.Ok)
+            GameObject.Find("CameraUI")?.SetActive(false);
+        else
+            Debug.LogError($"Error al unirse: {result.ShutdownReason}");
     }
 
     private NetworkRunner CrearRunner()
     {
+        // ✅ Evita crear duplicados si ya existe un runner
+        if (_runner != null) return _runner;
+
         var go = new GameObject("NetworkRunner");
         var runner = go.AddComponent<NetworkRunner>();
-        go.AddComponent<RunnerSimulatePhysics3D>(); // ← física de red
+
+       var Physics = go.AddComponent<RunnerSimulatePhysics3D>();
+        Physics.ClientPhysicsSimulation = ClientPhysicsSimulation.SimulateForward;
+
         runner.ProvideInput = true;
         runner.AddCallbacks(this);
         return runner;
@@ -57,10 +80,12 @@ public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         if (!runner.IsServer) return;
 
         int index = _carros.Count % _spawnPoints.Length;
-        Vector3 pos = _spawnPoints[index].position;
-        Quaternion rot = _spawnPoints[index].rotation;
-
-        var carro = runner.Spawn(_carPrefab, pos, rot, player);
+        var carro = runner.Spawn(
+            _carPrefab,
+            _spawnPoints[index].position,
+            _spawnPoints[index].rotation,
+            player
+        );
         _carros[player] = carro;
     }
 
@@ -99,14 +124,10 @@ public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     public void OnSceneLoadStart(NetworkRunner r) { }
     public void OnSessionListUpdated(NetworkRunner r, List<SessionInfo> l) { }
     public void OnShutdown(NetworkRunner r, ShutdownReason reason) { }
-    public void OnUserSimulationMessage(NetworkRunner r, SimulationMessage m) { }
+    public void OnUserSimulationMessage(NetworkRunner r, SimulationMessage m) { }  // ✅ solo uno
+    public void OnInputMissing(NetworkRunner r, PlayerRef p, NetworkInput i) { }  // ✅ vacío, no throw
 
     public void OnUserSimulationMessage(NetworkRunner runner, SimulationMessagePtr message)
-    {
-        throw new NotImplementedException();
-    }
-
-    public void OnInputMissing(NetworkRunner runner, PlayerRef player, NetworkInput input)
     {
         throw new NotImplementedException();
     }
