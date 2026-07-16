@@ -3,12 +3,20 @@
   "WorkspaceRootPath": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\assets\\scripts\\multiplayer\\fusionnetworkmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\multiplayer\\fusionnetworkmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\assets\\scripts\\autocontrolador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\autocontrolador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|d:\\unityprojects\\testtrackdayonline\\testtrackdayonline\\assets\\scripts\\multiplayer\\fusionnetworkmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\multiplayer\\fusionnetworkmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|d:\\unityprojects\\testtrackdayonline\\testtrackdayonline\\assets\\scripts\\multiplayer\\roomsmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\multiplayer\\roomsmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|d:\\unityprojects\\testtrackdayonline\\testtrackdayonline\\assets\\roombtn.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|solutionrelative:assets\\roombtn.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5AF6AD8C-818F-8E74-8073-8967FBD9FD3A}|Assembly-CSharp.csproj|D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\assets\\scripts\\autohud.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -26,11 +34,37 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RoomBtn.cs",
+              "DocumentMoniker": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\Assets\\RoomBtn.cs",
+              "RelativeDocumentMoniker": "Assets\\RoomBtn.cs",
+              "ToolTip": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\Assets\\RoomBtn.cs",
+              "RelativeToolTip": "Assets\\RoomBtn.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAABhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-16T16:11:15.587Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "RoomsManager.cs",
+              "DocumentMoniker": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\Assets\\Scripts\\MultiPlayer\\RoomsManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MultiPlayer\\RoomsManager.cs",
+              "ToolTip": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\Assets\\Scripts\\MultiPlayer\\RoomsManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MultiPlayer\\RoomsManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-15T19:58:28.83Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "AutoHUD.cs",
               "DocumentMoniker": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\Assets\\Scripts\\AutoHUD.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AutoHUD.cs",
@@ -38,12 +72,11 @@
               "RelativeToolTip": "Assets\\Scripts\\AutoHUD.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-19T00:39:56.741Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-19T00:39:56.741Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "NetworkInputData.cs",
               "DocumentMoniker": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\Assets\\Scripts\\MultiPlayer\\NetworkInputData.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\MultiPlayer\\NetworkInputData.cs",
@@ -51,31 +84,30 @@
               "RelativeToolTip": "Assets\\Scripts\\MultiPlayer\\NetworkInputData.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-09T17:39:17.064Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-09T17:39:17.064Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "AutoControlador.cs",
               "DocumentMoniker": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\Assets\\Scripts\\AutoControlador.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\AutoControlador.cs",
               "ToolTip": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\Assets\\Scripts\\AutoControlador.cs",
               "RelativeToolTip": "Assets\\Scripts\\AutoControlador.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAD4vzgAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-09T17:24:06.069Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "FusionNetworkManager.cs",
               "DocumentMoniker": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\Assets\\Scripts\\MultiPlayer\\FusionNetworkManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\MultiPlayer\\FusionNetworkManager.cs",
               "ToolTip": "D:\\UnityProjects\\TestTrackdayOnline\\TestTrackdayOnline\\Assets\\Scripts\\MultiPlayer\\FusionNetworkManager.cs",
               "RelativeToolTip": "Assets\\Scripts\\MultiPlayer\\FusionNetworkManager.cs",
-              "ViewState": "AgIAAEwAAAAAAAAAAAAQwFoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACEAAAAAAAAAAAAowDgAAABRAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-09T16:17:14.917Z",
               "EditorCaption": ""

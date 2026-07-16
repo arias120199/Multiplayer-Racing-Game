@@ -5,6 +5,8 @@ using Fusion.Addons.Physics;
 using Fusion.Sockets;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
+using UnityEngine.UI;
 
 
 public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
@@ -14,7 +16,30 @@ public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     [SerializeField] private Transform[] _spawnPoints;
 
     private NetworkRunner _runner;
-    private Dictionary<PlayerRef, NetworkObject> _carros = new();
+    private Dictionary<PlayerRef, NetworkObject> _Cars = new();
+
+    // ── Lista de salas visibles ──────────────────────────────────
+    public List<SessionInfo> SalasActivas { get; private set; } = new();
+
+    // ── Conectarse al lobby (menú de salas) ──────────────────────
+
+    [Header("Rooms")]
+    [SerializeField] private TMP_InputField CreateRoomName;
+    [SerializeField] private Toggle PrivateRoom;
+
+
+    private void Start()
+    {
+        ConectarAlLobby();
+    }
+    public async void ConectarAlLobby()
+    {
+        _runner = CrearRunner();
+        var result = await _runner.JoinSessionLobby(SessionLobby.ClientServer);
+
+        if (!result.Ok)
+            Debug.LogError($"Error al unirse al lobby: {result.ShutdownReason}");
+    }
 
     // ── Botones UI ────────────────────────────────────────────────
     public async void CrearPartida()
@@ -27,10 +52,12 @@ public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         var result = await _runner.StartGame(new StartGameArgs
         {
             GameMode = GameMode.Host,
-            SessionName = "Carrera01",
+            SessionName = CreateRoomName.text,
             PlayerCount = 2,
             Scene = SceneRef.FromIndex(SceneManager.GetActiveScene().buildIndex),
-            SceneManager = sceneManager
+            SceneManager = sceneManager,
+            IsVisible = PrivateRoom.isOn
+
         });
 
         if (result.Ok)
@@ -39,7 +66,7 @@ public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             Debug.LogError($"Error al crear partida: {result.ShutdownReason}");
     }
 
-    public async void UnirsePartida()
+    public async void UnirsePartida(string RoomName)
     {
         _runner = CrearRunner();
 
@@ -48,7 +75,7 @@ public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         var result = await _runner.StartGame(new StartGameArgs
         {
             GameMode = GameMode.Client,
-            SessionName = "Carrera01",
+            SessionName = RoomName,
             //DisableClientSessionCreation = true   // ← evita que el cliente cree sala nueva
         });
 
@@ -79,22 +106,22 @@ public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     {
         if (!runner.IsServer) return;
 
-        int index = _carros.Count % _spawnPoints.Length;
+        int index = _Cars.Count % _spawnPoints.Length;
         var carro = runner.Spawn(
             _carPrefab,
             _spawnPoints[index].position,
             _spawnPoints[index].rotation,
             player
         );
-        _carros[player] = carro;
+        _Cars[player] = carro;
     }
 
     public void OnPlayerLeft(NetworkRunner runner, PlayerRef player)
     {
-        if (_carros.TryGetValue(player, out var carro))
+        if (_Cars.TryGetValue(player, out var carro))
         {
             runner.Despawn(carro);
-            _carros.Remove(player);
+            _Cars.Remove(player);
         }
     }
 
@@ -108,6 +135,7 @@ public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             Derecha = Input.GetKey(KeyCode.RightArrow)
         });
     }
+   
 
     // ── Callbacks vacíos requeridos ───────────────────────────────
     public void OnConnectedToServer(NetworkRunner r) { }
@@ -122,7 +150,10 @@ public class FusionNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     public void OnReliableDataReceived(NetworkRunner r, PlayerRef p, ReliableKey k, ArraySegment<byte> d) { }
     public void OnSceneLoadDone(NetworkRunner r) { }
     public void OnSceneLoadStart(NetworkRunner r) { }
-    public void OnSessionListUpdated(NetworkRunner r, List<SessionInfo> l) { }
+    public void OnSessionListUpdated(NetworkRunner r, List<SessionInfo> l) 
+    {
+        SalasActivas = l;
+    }
     public void OnShutdown(NetworkRunner r, ShutdownReason reason) { }
     public void OnUserSimulationMessage(NetworkRunner r, SimulationMessage m) { }  // ✅ solo uno
     public void OnInputMissing(NetworkRunner r, PlayerRef p, NetworkInput i) { }  // ✅ vacío, no throw

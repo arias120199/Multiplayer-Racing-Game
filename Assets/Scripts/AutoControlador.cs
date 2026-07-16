@@ -26,8 +26,10 @@ public class AutoControlador : NetworkBehaviour
     private float inerciaLongAfuera;
 
     public override void Spawned()
-    {       
-    
+    {
+        Runner.SetIsSimulated(Object, true);
+
+
         // Activar cámara solo en el carro que es nuestro
         LocalCamera.gameObject.SetActive(HasInputAuthority);
 
@@ -41,10 +43,13 @@ public class AutoControlador : NetworkBehaviour
     public override void FixedUpdateNetwork()
     {
         // Solo procesa si hay input disponible para este objeto
-        if (!GetInput(out NetworkInputData input)) return;
+        if (GetInput(out NetworkInputData input))
+        {
+         // Tu lógica de suavizado original, ahora basada en el input de red
+         ProcesarInput(input);
 
-        // Tu lógica de suavizado original, ahora basada en el input de red
-        ProcesarInput(input);
+        }
+
         Direccion();
         Motor();
         Frenos();

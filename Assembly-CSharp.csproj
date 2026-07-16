@@ -61,6 +61,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\MultiPlayer\FusionNetworkManager.cs" />
+    <Compile Include="Assets\RoomBtn.cs" />
+    <Compile Include="Assets\Scripts\MultiPlayer\RoomsManager.cs" />
     <Compile Include="Assets\Scripts\AutoHUD.cs" />
     <Compile Include="Assets\Scripts\AutoControlador.cs" />
     <Compile Include="Assets\Scripts\MultiPlayer\NetworkInputData.cs" />
